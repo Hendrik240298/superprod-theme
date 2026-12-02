@@ -42,6 +42,7 @@ Back it up and disable it before comparing; this project never modifies that fil
 - Round **existing** completion controls, keeping their labels, hit areas, timer indicator and check animation.
 - Dark menus, dialogs, form surfaces, task details, notes, calendar and scrollbar tokens.
 - Distinct hover, detail-open, running, multi-select and keyboard-focus states.
+- The Keyboard Shortcuts dialog frames the whole popup when its list has keyboard focus. With Keyboard Ergonomics v0.2.6, the search field uses the theme's input styles and the dialog keeps its size and position while filtering. Only the results area scrolls.
 - Larger minimum row height on small screens; reduced-motion support.
 
 Light mode is intentionally unchanged. There are no scripts, downloaded fonts,
@@ -65,7 +66,7 @@ are preferred wherever possible.
 
 - Designed against the **19.2.0** source and public theme contract.
 - Accepted by the original **19.2.0 CSS validator**, with no errors or contract warnings.
-- **12 offline tests** cover CSS parsing, self-contained assets, palette, contrast,
+- **14 offline tests** cover CSS parsing, self-contained assets, palette, contrast,
   state isolation, round controls, focus, mobile sizing, light mode and rollback.
 - Real-app smoke test passed on the public **19.3.1WB** web build in an isolated
   browser: theme upload, reload persistence, task creation/completion, context menu,

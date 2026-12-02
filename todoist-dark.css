@@ -1,5 +1,5 @@
 /*
- * Todoist Dark for Super Productivity — v0.1.0 — MIT
+ * Todoist Dark for Super Productivity — v0.1.1 — MIT
  * Target: Super Productivity 19.2.0. Install this file via Settings > General >
  * Theme > Install theme, then select Dark appearance. No external assets.
  * Independent, unofficial theme; not affiliated with Doist.
@@ -302,6 +302,67 @@ body.isDarkTheme done-toggle.is-done .done-toggle-svg .done-check {
 body.isDarkTheme :is(button, a, input, textarea, select, [tabindex]):not(task):focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+/* Material initially focuses the shortcut list itself so it can be scrolled
+ * by keyboard. In that case frame the dialog, not the inner scroll box. */
+body.isDarkTheme dialog-keyboard-shortcuts .keyboard-shortcuts-dialog-content:focus-visible {
+  outline: none;
+}
+
+body.isDarkTheme .mat-mdc-dialog-surface:has(
+  dialog-keyboard-shortcuts .keyboard-shortcuts-dialog-content:focus-visible
+) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+/* Keyboard Ergonomics adds the search control; presentation belongs here. */
+body.isDarkTheme .cdk-overlay-pane:has(dialog-keyboard-shortcuts .spvm-shortcut-search) {
+  /* Match the native list's 500px cap instead of sizing to filtered rows.
+   * Material's existing max-width still constrains the pane on small screens. */
+  width: 500px;
+}
+
+body.isDarkTheme dialog-keyboard-shortcuts:has(> .spvm-shortcut-search) {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 16px);
+}
+
+body.isDarkTheme dialog-keyboard-shortcuts:has(> .spvm-shortcut-search)
+  > .keyboard-shortcuts-dialog-content {
+  /* Reserve the native scroll area's usual height even when filtering.
+   * Let only the list shrink when the window is too short. */
+  height: 65vh;
+  min-height: 0;
+  flex: 0 1 auto;
+}
+
+body.isDarkTheme dialog-keyboard-shortcuts .spvm-shortcut-search {
+  display: block;
+  flex: none;
+  padding: 4px var(--s2, 16px) 8px;
+}
+
+body.isDarkTheme dialog-keyboard-shortcuts .spvm-shortcut-search > input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 12px;
+  font: inherit;
+  color: inherit;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border-color);
+  border-radius: var(--input-border-radius);
+}
+
+body.isDarkTheme dialog-keyboard-shortcuts .spvm-shortcut-search > input:focus {
+  border-color: var(--input-border-color-focus);
+}
+
+body.isDarkTheme dialog-keyboard-shortcuts .spvm-shortcut-search > input::placeholder,
+body.isDarkTheme dialog-keyboard-shortcuts .spvm-shortcut-search-status {
+  color: var(--ink-muted);
 }
 
 body.isDarkTheme :is(.mat-mdc-dialog-surface, .mat-mdc-menu-panel,

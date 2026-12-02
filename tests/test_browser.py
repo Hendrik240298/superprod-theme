@@ -86,6 +86,49 @@ class BrowserThemeTests(unittest.TestCase):
         self.assertEqual(self.css('body', '--input-bg'), '#242424')
         self.assertEqual(self.css('.tag', 'color'), 'rgb(141, 212, 162)')
 
+    def test_shortcut_dialog_focus_frames_the_whole_dialog_not_the_scroller(self):
+        self.page.evaluate('''() => {
+          document.body.insertAdjacentHTML('beforeend', `
+            <div class="mat-mdc-dialog-surface">
+              <dialog-keyboard-shortcuts>
+                <h1>Keyboard Shortcuts</h1>
+                <mat-dialog-content class="keyboard-shortcuts-dialog-content" tabindex="0">
+                  Shortcuts
+                </mat-dialog-content>
+                <button>Close shortcuts</button>
+              </dialog-keyboard-shortcuts>
+            </div>`);
+        }''')
+        self.page.keyboard.press('Tab')
+        self.page.locator('.keyboard-shortcuts-dialog-content').focus()
+        self.assertEqual(self.css(':focus', 'outline-style'), 'none')
+        self.assertEqual(self.css('.mat-mdc-dialog-surface', 'outline-color'), 'rgb(240, 127, 117)')
+        self.assertEqual(self.css('.mat-mdc-dialog-surface', 'outline-style'), 'solid')
+        self.assertEqual(self.css('.mat-mdc-dialog-surface', 'outline-offset'), '-2px')
+
+        self.page.keyboard.press('Tab')
+        self.assertEqual(self.css('.mat-mdc-dialog-surface', 'outline-style'), 'none')
+        self.assertEqual(self.css(':focus', 'outline-style'), 'solid')
+
+    def test_shortcut_search_field_uses_theme_input_and_focus_tokens(self):
+        self.page.evaluate('''() => {
+          document.body.insertAdjacentHTML('beforeend', `
+            <dialog-keyboard-shortcuts>
+              <search class="spvm-shortcut-search"><input type="search"></search>
+            </dialog-keyboard-shortcuts>`);
+        }''')
+        selector = '.spvm-shortcut-search input'
+        self.page.locator(selector).focus()
+        self.assertEqual(self.css(selector, 'background-color'), 'rgb(36, 36, 36)')
+        self.assertEqual(self.css(selector, 'border-color'), 'rgb(240, 127, 117)')
+        self.assertEqual(self.css(selector, 'outline-style'), 'solid')
+        self.assertAlmostEqual(
+            self.page.locator(selector).bounding_box()['width'],
+            self.page.locator('.spvm-shortcut-search').evaluate(
+                'el => el.clientWidth - 2 * parseFloat(getComputedStyle(el).paddingInlineStart)'),
+            delta=1,
+        )
+
     def test_material_accent_palette_does_not_fall_back_to_default_pink(self):
         self.page.evaluate('''() => {
           const indicator = document.createElement('div');
